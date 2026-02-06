@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Évaluez notre service</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Lora&family=Merriweather&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Lora', serif;
+    background-color: #1b1b2f;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.panel {
+    background: #ffffff;
+    padding: 50px;
+    border-radius: 28px;
+    max-width: 640px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+    text-align: center;
+}
+
+#logo img {
+    width: 180px;
+    margin-bottom: 25px;
+    animation: fadeDown 1s ease-out;
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 34px;
+    margin-bottom: 20px;
+    color: #2b2b2b;
+    letter-spacing: 2px;
+}
+
+.panel p {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 35px;
+}
+
+.stars {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    font-size: 56px;
+    cursor: pointer;
+    margin-bottom: 35px;
+}
+
+.stars span {
+    color: #ccc;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.stars span.selected {
+    color: #f4c542;
+    transform: scale(1.15);
+}
+
+.feedback-form {
+    display: none;
+    margin-top: 30px;
+    background: #f9f9f9;
+    padding: 25px;
+    border-radius: 14px;
+}
+
+.feedback-form textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+    resize: none;
+}
+
+.btn {
+    background: #f4c542;
+    border: none;
+    margin-top: 18px;
+    padding: 14px 30px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background: #d6b63b;
+    transform: translateY(-2px);
+}
+
+.thank-you-message {
+    display: none;
+    margin-top: 30px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #f4c542;
+}
+
+@media (max-width: 600px) {
+    .panel { padding: 35px 25px; }
+    .stars { font-size: 48px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+
+    <div id="logo">
+        <img src="logo-richelieu.png" alt="Bistrot Richelieu">
+    </div>
+
+    <h1 id="title">Évaluez notre service</h1>
+    <p id="invitation">Laissez-nous un avis, votre opinion compte beaucoup.</p>
+
+    <div class="stars" id="stars">
+        <span>★</span>
+        <span>★</span>
+        <span>★</span>
+        <span>★</span>
+        <span>★</span>
+    </div>
+
+    <div class="feedback-form" id="feedbackForm">
+        <textarea id="feedback" rows="4" placeholder="Qu'est-ce qui ne va pas ?"></textarea>
+        <button class="btn" id="submitFeedback">Envoyer</button>
+    </div>
+
+    <div class="thank-you-message" id="thankYouMessage">
+        Merci pour votre retour 🙏
+    </div>
+
+</div>
+
+<script>
+let stars = document.querySelectorAll('.stars span');
+let feedbackForm = document.getElementById('feedbackForm');
+let thankYouMessage = document.getElementById('thankYouMessage');
+let submitFeedback = document.getElementById('submitFeedback');
+let feedbackInput = document.getElementById('feedback');
+let ratingLocked = false;
+
+// Language auto-detect
+document.addEventListener("DOMContentLoaded", () => {
+    const lang = navigator.language || navigator.userLanguage;
+    if (lang.startsWith('en')) {
+        document.getElementById('title').textContent = "Rate our service";
+        document.getElementById('invitation').textContent = "Leave us a review, your opinion matters.";
+        submitFeedback.textContent = "Submit";
+        feedbackInput.placeholder = "What went wrong?";
+    }
+});
+
+// Stars logic
+stars.forEach((star, index) => {
+    star.addEventListener('mouseover', () => {
+        if (ratingLocked) return;
+        stars.forEach((s, i) => {
+            s.classList.toggle('selected', i <= index);
+        });
+    });
+
+    star.addEventListener('click', () => {
+        if (ratingLocked) return;
+        ratingLocked = true;
+
+        const rating = index + 1;
+
+        if (rating <= 3) {
+            feedbackForm.style.display = 'block';
+        } else {
+            const googleReviewURL = "https://g.page/r/CQJjdr_xPvsoEBM/review";
+            window.location.href = googleReviewURL;
+        }
+    });
+});
+
+// Feedback submit
+submitFeedback.addEventListener('click', () => {
+    if (feedbackInput.value.trim() !== "") {
+        feedbackForm.style.display = 'none';
+        thankYouMessage.style.display = 'block';
+    }
+});
+</script>
+
+</body>
+</html>
+
